@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Google nos advirtió sobre esto — tres adolescentes, una tarea de Historia y un viaje de 2026 a 1810.">
+<title>Google nos advirtió sobre esto</title>
+<style>
+  :root{
+    --paper:#f7f3e8;
+    --paper2:#eee8d8;
+    --ink:#25221e;
+    --muted:#716b61;
+    --red:#8b3029;
+    --blue:#365c72;
+    --line:#cfc5b2;
+    --shadow:rgba(40,34,27,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:#d8d0bf;
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    line-height:1.7;
+  }
+  body:before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; opacity:.13;
+    background-image:
+      repeating-linear-gradient(0deg,transparent 0 3px,rgba(30,25,20,.1) 4px),
+      radial-gradient(circle at 20% 20%,rgba(255,255,255,.8),transparent 35%);
+  }
+  .site{
+    width:min(1080px,100%);
+    margin:0 auto;
+    background:var(--paper);
+    min-height:100vh;
+    box-shadow:0 0 55px var(--shadow);
+    position:relative;
+  }
+
+  /* top school-file bar */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    gap:20px; padding:12px 34px;
+    border-bottom:1px solid var(--line);
+    font:700 .66rem/1.2 Arial,sans-serif;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  .topbar .subject{color:var(--red)}
+  .topbar span:last-child{text-align:right}
+
+  header{
+    padding:46px 7vw 72px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  header:after{
+    content:"";
+    position:absolute;
+    width:300px;height:300px;
+    right:-150px;top:-160px;
+    border:1px solid rgba(54,92,114,.25);
+    border-radius:50%;
+    box-shadow:0 0 0 24px rgba(54,92,114,.035),0 0 0 48px rgba(54,92,114,.025);
+  }
+
+  .eyebrow{
+    display:flex; align-items:center; gap:12px;
+    font:700 .68rem/1 Arial,sans-serif;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:38px;
+  }
+  .eyebrow:before{content:"";width:34px;height:2px;background:var(--red)}
+
+  h1{
+    max-width:760px;
+    font-size:clamp(2.65rem,7vw,5.8rem);
+    line-height:.92;
+    letter-spacing:-.045em;
+    font-weight:700;
+    margin-bottom:24px;
+  }
+  .author{
+    font:700 .76rem/1.5 Arial,sans-serif;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:42px;
+  }
+  .author b{color:var(--red)}
+  .time-jump{
+    display:inline-flex; align-items:center; gap:14px;
+    font-size:clamp(1.25rem,3.5vw,1.8rem);
+    font-weight:700;
+    color:var(--red);
+    margin-bottom:18px;
+  }
+  .time-jump .arrow{
+    font-family:Arial,sans-serif;
+    font-size:1.5rem;
+    color:var(--blue);
+  }
+  .hook{
+    max-width:620px;
+    font-size:1.08rem;
+    color:#514b43;
+  }
+
+  .paperclip{
+    position:absolute; right:8%; top:34px;
+    width:25px;height:72px;
+    border:3px solid #77736b;border-bottom:0;
+    border-radius:16px 16px 0 0;
+    transform:rotate(9deg);
+    opacity:.5;
+  }
+
+  main{padding:70px 7vw 90px}
+  .section{
+    max-width:850px;
+    margin:0 auto 82px;
+  }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:20px;
+  }
+  .number{
+    font:700 .7rem/1 Arial,sans-serif;
+    letter-spacing:.16em;
+    color:var(--red);
+  }
+  h2{
+    font-size:clamp(1.9rem,4.5vw,3.1rem);
+    line-height:1;
+    letter-spacing:-.025em;
+  }
+
+  .notebook{
+    position:relative;
+    padding:30px 30px 34px 54px;
+    border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0 31px,
+        rgba(54,92,114,.13) 32px 33px);
+    box-shadow:5px 6px 0 rgba(126,48,39,.08);
+  }
+  .notebook:before{
+    content:"";
+    position:absolute; left:30px; top:0; bottom:0;
+    width:1px; background:rgba(139,48,41,.3);
+  }
+  .notebook p{margin-bottom:20px}
+  .notebook p:last-child{margin-bottom:0}
+
+  .highlight{
+    display:inline;
+    background:linear-gradient(transparent 58%,rgba(139,48,41,.22) 58%);
+  }
+
+  .quote{
+    margin:34px 0 0;
+    padding:25px 28px;
+    border:1px dashed rgba(139,48,41,.55);
+    background:rgba(139,48,41,.045);
+    font-size:clamp(1.2rem,3vw,1.65rem);
+    line-height:1.35;
+    font-style:italic;
+  }
+
+  .facts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:25px;
+  }
+  .fact{
+    min-height:155px;
+    padding:22px;
+    border:1px solid var(--line);
+    background:var(--paper2);
+    position:relative;
+  }
+  .fact:nth-child(2){transform:rotate(1deg)}
+  .fact:nth-child(3){transform:rotate(-.7deg)}
+  .fact:before{
+    content:"";
+    position:absolute;top:-7px;left:50%;
+    width:42px;height:13px;
+    background:rgba(54,92,114,.22);
+    transform:translateX(-50%) rotate(-2deg);
+  }
+  .fact strong{
+    display:block;
+    font:700 .66rem/1.2 Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:12px;
+  }
+
+  .timeline{
+    margin-top:30px;
+    border-left:2px solid var(--red);
+    padding-left:30px;
+  }
+  .event{position:relative;margin-bottom:34px}
+  .event:last-child{margin-bottom:0}
+  .event:before{
+    content:"";
+    position:absolute;
+    width:10px;height:10px;
+    background:var(--paper);
+    border:2px solid var(--red);
+    border-radius:50%;
+    left:-37px;top:8px;
+  }
+  .event .date{
+    font:700 .7rem/1 Arial,sans-serif;
+    letter-spacing:.14em;
+    color:var(--red);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .event h3{font-size:1.35rem;margin-bottom:5px}
+  .event p{color:#514b43}
+
+  .final{
+    text-align:center;
+    padding:72px 25px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .final .question{
+    max-width:720px;margin:0 auto 18px;
+    font-size:clamp(2rem,5vw,3.4rem);
+    line-height:1;
+  }
+  .final p{color:var(--muted);font-style:italic}
+
+  footer{
+    padding:25px 7vw;
+    display:flex;justify-content:space-between;gap:15px;
+    font:700 .62rem/1.3 Arial,sans-serif;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  @media(max-width:700px){
+    .topbar{padding:11px 18px}
+    header{padding:36px 24px 58px}
+    main{padding:55px 24px 70px}
+    .facts{grid-template-columns:1fr}
+    .fact:nth-child(2),.fact:nth-child(3){transform:none}
+    .notebook{padding-left:38px}
+    .notebook:before{left:20px}
+    footer{padding:22px 24px;flex-direction:column}
+    .paperclip{right:12%;opacity:.3}
+  }
+</style>
+</head>
+<body>
+<div class="site">
+
+  <div class="topbar">
+    <span><span class="subject">Proyecto de Historia</span> · Archivo narrativo</span>
+    <span>2°D · Documento 01</span>
+  </div>
+
+  <header>
+    <div class="eyebrow">Una historia sobre el pasado</div>
+
+    <div class="hero">
+      <h1>Google nos advirtió sobre esto</h1>
+
+      <p class="author">Historia de <b>Dam</b> · En desarrollo</p>
+
+      <div class="time-jump">
+        <span>2026</span>
+        <span class="arrow">→</span>
+        <span>1810</span>
+      </div>
+
+      <p class="hook">
+        Tres adolescentes reciben una tarea sobre la Independencia de México.
+        Lo que no saben es que terminarán formando parte del periodo que
+        estaban investigando.
+      </p>
+    </div>
+
+    <div class="paperclip" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-head">
+        <span class="number">01</span>
+        <h2>La tarea</h2>
+      </div>
+
+      <div class="notebook">
+        <p>
+          Todo empieza con una investigación escolar aparentemente normal:
+          <span class="highlight">investigar la Independencia de México.</span>
+        </p>
+        <p>
+          Fechas. Personajes. Acontecimientos. Un trabajo que debería terminar
+          cuando se entrega la hoja.
+        </p>
+
+        <div class="quote">
+          “La historia se estudia en los libros. ¿Qué podría salir mal?”
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">02</span>
+        <h2>El salto</h2>
+      </div>
+
+      <div class="facts">
+        <article class="fact">
+          <strong>Origen</strong>
+          <p>Una tarea escolar hecha en 2026.</p>
+        </article>
+        <article class="fact">
+          <strong>Destino</strong>
+          <p>Nueva España, 1810.</p>
+        </article>
+        <article class="fact">
+          <strong>Problema</strong>
+          <p>La historia ya no está en los libros.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">03</span>
+        <h2>Ahora están dentro.</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="event">
+          <div class="date">2026</div>
+          <h3>Una tarea</h3>
+          <p>Tres adolescentes comienzan una investigación sobre la Independencia.</p>
+        </div>
+        <div class="event">
+          <div class="date">1810</div>
+          <h3>Una Nueva España</h3>
+          <p>El tema de su tarea deja de ser teoría y se convierte en su realidad.</p>
+        </div>
+        <div class="event">
+          <div class="date">¿?</div>
+          <h3>Una sola pregunta</h3>
+          <p>¿Cómo vuelves a casa sin cambiar la historia en el intento?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="question">¿Qué harías si estuvieras en Nueva España, en 1810?</div>
+      <p>Porque conocer la historia es muy diferente a estar dentro de ella.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Google nos advirtió sobre esto</span>
+    <span>Archivo narrativo · 2026</span>
+  </footer>
+</div>
+</body>
+  </html>
